@@ -9,6 +9,12 @@ not part of it.
 
 ## [Unreleased]
 
+### Added
+
+- A Nix flake: `nix run github:redis-pane/redis-pane` runs it, and its package or overlay installs
+  it from a NixOS or Home Manager configuration. It builds from source on Linux (x86_64 and arm64)
+  and Apple Silicon macOS.
+
 ## [1.1.2] - 2026-11-15
 
 1.1.1 was tagged but never published: its release build failed on a retired macOS runner. 1.1.2

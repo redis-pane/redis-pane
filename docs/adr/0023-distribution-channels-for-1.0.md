@@ -63,3 +63,10 @@ A Homebrew formula cannot choose musl while a gnu build exists: dist prefers gnu
 so Linuxbrew hosts with an old glibc would get a binary that cannot start. musl with `mimalloc`
 matched gnu on task 1's measurements (on arm64; x86_64 musl was not measured natively). The shell
 installer now sends every Linux host to musl, with no glibc check.
+
+## Amendment, 2026-12-26: a Nix flake
+
+The repository has a `flake.nix`, for NixOS/nix/HomeManager users. Unlike the distro packages
+rejected above, it adds no pipeline: it builds from source on the user's machine, nothing is
+published at release, and the version and dependencies come from `Cargo.toml` and `Cargo.lock`.
+Intel macOS is left out because nixpkgs dropped it in 26.11.

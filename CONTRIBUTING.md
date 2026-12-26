@@ -14,6 +14,9 @@ first change, see the issues labelled
   `site/.nvmrc` and the pnpm version is in `site/package.json`.
 - **Docker**, only for the integration suite.
 
+With [Nix](https://nixos.org) (flakes enabled), `nix develop` opens a shell with all of these except
+Docker.
+
 ## Build, run and test
 
 From the repository root:

@@ -15,6 +15,67 @@ On macOS a Homebrew install doesn't get the first-run prompt for an unsigned bin
 doesn't mark what it downloads as quarantined, so the note under "The first run of an unsigned
 binary" applies only to the release binaries and the install script.
 
+## Nix and Home Manager
+
+The repository is a [Nix flake](https://wiki.nixos.org/wiki/Flakes) for Linux (x86_64 and arm64) and
+Apple Silicon macOS. It builds `redis-pane` from source. To run it without installing:
+
+```bash
+nix run github:redis-pane/redis-pane
+```
+
+To install it with [Home Manager](https://github.com/nix-community/home-manager), add the flake to
+your inputs and its package to `home.packages`:
+
+```nix
+{
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    redis-pane = {
+      url = "github:redis-pane/redis-pane";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
+
+  outputs =
+    { nixpkgs, home-manager, redis-pane, ... }:
+    let
+      system = "x86_64-linux";
+    in
+    {
+      homeConfigurations.me = home-manager.lib.homeManagerConfiguration {
+        pkgs = nixpkgs.legacyPackages.${system};
+        modules = [
+          {
+            home.username = "me";
+            home.homeDirectory = "/home/me";
+            home.stateVersion = "26.05";
+            home.packages = [ redis-pane.packages.${system}.default ];
+          }
+        ];
+      };
+    };
+}
+```
+
+The flake also has `overlays.default`, which adds `pkgs.redis-pane`.
+
+Don't write `config.json` with `xdg.configFile.….text` or `.source = ./config.json`. Those put it in
+the Nix store, where every file is world-readable, and `redis-pane` refuses a config file that other
+users can read. Keep the file outside the store with mode `600` and have Home Manager link to it:
+
+```nix
+{ config, ... }:
+{
+  xdg.configFile."redis-pane/config.json".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/redis-pane.json";
+}
+```
+
 ## Release binaries
 
 Download the binary for your system from the

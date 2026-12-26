@@ -140,6 +140,15 @@ irm https://github.com/redis-pane/redis-pane/releases/latest/download/redis-pane
 The binaries are unsigned, so your OS may flag them on first run — on macOS, right-click the
 binary → Open → confirm; on Windows, click "More info" → "Run anyway" in the SmartScreen prompt.
 
+With [Nix](https://nixos.org) (flakes enabled), run it without installing:
+
+```bash
+nix run github:redis-pane/redis-pane
+```
+
+To install it with Home Manager, see the
+[installation page](https://redis-pane.github.io/redis-pane/docs/getting-started/installation/#nix-and-home-manager).
+
 Prefer to build it yourself? You'll need [Rust](https://rustup.rs):
 
 ```bash
